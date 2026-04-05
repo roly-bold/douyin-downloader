@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音视频下载</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen text-white">
+    <div class="max-w-xl mx-auto pt-12 px-4 pb-8">
+        <!-- 标题 -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-pink-500 to-rose-400 bg-clip-text text-transparent">
+                抖音视频下载
+            </h1>
+            <p class="text-gray-400 mt-2 text-sm">粘贴抖音链接，一键下载无水印视频</p>
+        </div>
+
+        <!-- 输入区 -->
+        <div class="flex gap-2 mb-6">
+            <input
+                id="url-input"
+                type="text"
+                placeholder="粘贴抖音视频链接或分享文本..."
+                class="flex-1 px-4 py-3 rounded-xl bg-gray-700/50 border border-gray-600 text-white placeholder-gray-400 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-colors"
+            >
+            <button
+                id="parse-btn"
+                class="px-6 py-3 bg-gradient-to-r from-pink-500 to-rose-500 text-white font-medium rounded-xl hover:from-pink-600 hover:to-rose-600 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+            >
+                解析
+            </button>
+        </div>
+
+        <!-- 加载动画 -->
+        <div id="loading" class="hidden text-center py-8">
+            <div class="loading-spinner mx-auto mb-3"></div>
+            <p class="text-gray-400 text-sm">正在解析视频信息...</p>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="error-msg" class="hidden bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl px-4 py-3 mb-6 text-sm"></div>
+
+        <!-- 结果卡片 -->
+        <div id="result-card" class="hidden bg-gray-800/50 backdrop-blur rounded-2xl border border-gray-700/50 overflow-hidden shadow-2xl">
+            <!-- 封面 -->
+            <div class="relative aspect-video bg-gray-900">
+                <img id="video-cover" class="w-full h-full object-cover" alt="视频封面">
+                <div id="video-duration" class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded"></div>
+            </div>
+
+            <!-- 信息区 -->
+            <div class="p-5">
+                <h2 id="video-title" class="text-lg font-medium mb-3 line-clamp-2 leading-relaxed"></h2>
+
+                <div class="flex items-center gap-2 mb-5">
+                    <img id="author-avatar" class="w-8 h-8 rounded-full object-cover bg-gray-700">
+                    <span id="video-author" class="text-gray-400 text-sm"></span>
+                </div>
+
+                <a
+                    id="download-btn"
+                    class="block text-center py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white font-medium rounded-xl hover:from-green-600 hover:to-emerald-600 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                    下载视频
+                </a>
+            </div>
+        </div>
+
+        <!-- 使用说明 -->
+        <div class="mt-10 text-center text-gray-500 text-xs space-y-1">
+            <p>支持抖音短链、视频页面链接、App 分享文本</p>
+            <p>粘贴链接后自动开始解析</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
